@@ -481,5 +481,6 @@ readonly emailVerifiedAt: string | null,
 readonly createdAt: string,
 readonly isPremium: boolean,
 readonly isBanned: boolean,
+readonly hasTransactions: boolean,
 readonly lastLoginIp: string | null,
 };

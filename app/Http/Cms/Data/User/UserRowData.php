@@ -17,6 +17,7 @@ final class UserRowData extends Data
         public readonly \DateTimeInterface $createdAt,
         public readonly bool $isPremium,
         public readonly bool $isBanned,
+        public readonly bool $hasTransactions,
         public readonly ?string $lastLoginIp,
     ) {}
 
@@ -30,6 +31,7 @@ final class UserRowData extends Data
             createdAt: $user->created_at,
             isPremium: $user->isPremium(),
             isBanned: $user->trashed(),
+            hasTransactions: (bool) $user->getAttribute('transactions_exists'),
             lastLoginIp: $user->last_login_ip,
         );
     }

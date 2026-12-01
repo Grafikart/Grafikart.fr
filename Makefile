@@ -84,6 +84,7 @@ bun.lock:
 	bun install
 
 public/build: node_modules/time
+	php artisan route:clear
 	php artisan wayfinder:generate --with-form
 	bun run build
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Cms;
 
+use App\Domains\Account\AccountService;
 use App\Domains\Cms\CmsController;
 use App\Http\Cms\Data\Chart\DailyData;
 use App\Http\Cms\Data\Chart\MonthlyData;
@@ -33,6 +34,7 @@ class UserController extends CmsController
         $bannedFilter = $request->boolean('banned');
 
         $query = User::query()
+            ->withExists('transactions')
             ->orderByDesc('created_at');
 
         if ($bannedFilter) {
@@ -74,6 +76,15 @@ class UserController extends CmsController
         }
 
         return $this->cmsDestroy(model: $user, message: "L'utilisateur {$user->name} a été banni");
+    }
+
+    public function forceDestroy(User $user, AccountService $account): RedirectResponse
+    {
+        if (! $account->permanentlyDeleteUser($user)) {
+            return back()->with('error', 'Impossible de supprimer un utilisateur ayant des transactions');
+        }
+
+        return back()->with('success', "L'utilisateur {$user->name} a été supprimé");
     }
 
     public function search(Request $request): \Illuminate\Support\Collection

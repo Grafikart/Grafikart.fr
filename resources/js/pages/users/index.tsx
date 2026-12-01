@@ -5,6 +5,7 @@ import {
   HandCoinsIcon,
   MailClockIcon,
   MoreHorizontalIcon,
+  Trash2Icon,
   UserLockIcon,
   UserPlusIcon,
   UsersIcon,
@@ -162,12 +163,26 @@ function Item({ item }: { item: UserRowData }) {
               render={
                 <Link
                   href={UserController.destroy(item.id)}
-                  onBefore={() => window.confirm("Voulez vous vraiment supprimer cet utilisateur ?")}
+                  onBefore={() => window.confirm("Voulez-vous vraiment bannir cet utilisateur ?")}
                 />
               }
             >
               <XCircleIcon />
               {item.isBanned ? "Banni !" : "Bannir"}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              className="w-full"
+              disabled={item.hasTransactions}
+              variant="destructive"
+              render={
+                <Link
+                  href={UserController.forceDestroy(item.id)}
+                  onBefore={() => window.confirm(`Supprimer définitivement ${item.username} et ses données ?`)}
+                />
+              }
+            >
+              <Trash2Icon />
+              {item.hasTransactions ? "Suppression impossible (transactions)" : "Supprimer"}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
