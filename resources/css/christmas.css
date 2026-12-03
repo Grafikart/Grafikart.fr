@@ -1,0 +1,41 @@
+site-header {
+  --christmas-garlands-height: 100px;
+}
+
+site-header[data-state="hidden"]:has(> .christmas-garlands) {
+  translate: 0 calc(-100% - var(--christmas-garlands-height));
+}
+
+.christmas-garlands {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: var(--christmas-garlands-height);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.christmas-garlands > :where(div) {
+  position: absolute;
+  inset-inline: 0;
+  height: 150px;
+  background: var(--garland-image) repeat-x var(--garland-position) top;
+}
+
+.christmas-garland-first {
+  top: -23px;
+  height: 120px;
+  --garland-image: url("/images/noel/guirlande1.png");
+  --garland-position: 300%;
+}
+
+.christmas-garland-second {
+  top: -71px;
+  --garland-image: url("/images/noel/guirlande2.png");
+  --garland-position: 70%;
+}
+
+.christmas-garland-third {
+  top: -50px;
+  --garland-image: url("/images/noel/guirlande3.png");
+  --garland-position: 10%;
+}

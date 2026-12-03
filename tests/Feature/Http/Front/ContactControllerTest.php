@@ -7,6 +7,20 @@ it('shows the contact form', function () {
     $this->get('/contact')->assertOk();
 });
 
+it('shows the Christmas garlands only in December', function (string $date, bool $visible) {
+    $this->travelTo(now()->parse($date), function () use ($visible) {
+        $response = $this->get('/contact')->assertOk();
+
+        expect(substr_count($response->getContent(), 'class="christmas-garland-'))
+            ->toBe($visible ? 3 : 0);
+    });
+})->with([
+    'end of November' => ['2026-11-30 23:59', false],
+    'start of December' => ['2026-12-01 00:00', true],
+    'end of December' => ['2026-12-31 23:59', true],
+    'start of January' => ['2027-01-01 00:00', false],
+]);
+
 it('validates the email field', function (string $email) {
     $this->post('/contact', [
         'name' => 'John Doe',

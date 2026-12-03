@@ -120,4 +120,11 @@
         @endif
 
     </div>
+    @if (now()->month === 12)
+        <div class="christmas-garlands" aria-hidden="true">
+            <div class="christmas-garland-first"></div>
+            <div class="christmas-garland-second"></div>
+            <div class="christmas-garland-third"></div>
+        </div>
+    @endif
 </site-header>
